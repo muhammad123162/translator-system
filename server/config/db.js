@@ -21,6 +21,9 @@ const pool = mysql.createPool({
   queueLimit: 0,
   namedPlaceholders: true,
   dateStrings: true,
+  // Node's built-in CA store handles TiDB Cloud's certificate — no CA
+  // file needs to be supplied manually.
+  ...(config.db.ssl ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } } : {}),
 });
 
 /**

@@ -53,6 +53,9 @@ module.exports = {
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     connectionLimit: parseInt(process.env.DB_CONNECTION_LIMIT, 10) || 10,
+    // TiDB Cloud (and most cloud MySQL hosts) require TLS on their public
+    // endpoint. Local MySQL doesn't need this, so it's toggled by env var.
+    ssl: process.env.DB_SSL === 'true',
   },
 
   jwt: {
