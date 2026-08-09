@@ -18,6 +18,10 @@ const pageRoutes = require('./routes/pageRoutes');
 
 const app = express();
 
+// Trust Render's reverse proxy so Express can correctly handle
+// X-Forwarded-For and express-rate-limit can identify clients.
+app.set('trust proxy', 1);
+
 // Server-rendered views (EJS). Partials in views/partials/ (head, navbar,
 // footer, sidebar) are shared across pages instead of copy-pasted markup.
 app.set('view engine', 'ejs');
