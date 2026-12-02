@@ -21,12 +21,6 @@ const REQUIRED_VARS = [
   'JWT_REFRESH_SECRET',
 ];
 
-// Only require real Google Cloud config when NOT using mock translation —
-// lets the app boot and be fully demoable before Cloud Billing is set up.
-if (process.env.USE_MOCK_TRANSLATION !== 'true') {
-  REQUIRED_VARS.push('GOOGLE_CLOUD_PROJECT_ID');
-}
-
 function validateEnv() {
   const missing = REQUIRED_VARS.filter((key) => !process.env[key]);
 
